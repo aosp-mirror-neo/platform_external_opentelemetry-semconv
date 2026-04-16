@@ -1,0 +1,25 @@
+package {
+    default_applicable_licenses: ["semconv_license"],
+}
+
+license {
+    name: "semconv_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["LICENSE"],
+}
+
+java_library_host {
+    name: "opentelemetry-semconv",
+
+    srcs: [
+        "semconv/src/main/java/**/*.java",
+        "semconv-incubating/src/main/java/**/*.java",
+    ],
+
+    static_libs: [
+        "opentelemetry-api",
+    ],
+
+    visibility: ["//external/selenium:__subpackages__"],
+}
